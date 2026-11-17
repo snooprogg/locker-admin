@@ -20,38 +20,23 @@ export interface NavItem {
 export type NavEntry = NavItem | 'divider';
 
 export const DEFAULT_NAV: NavEntry[] = [
-  { label: 'Overview', icon: LucideLayoutGrid, route: '/home', exact: true },
+  { label: 'Overview',  icon: LucideLayoutGrid, route: '/home', exact: true },
   'divider',
-  {
-    label: 'Catalog',
-    icon: LucideTag,
+  { label: 'hardware', icon: LucideSettings,
     children: [
-      {
-        label: 'Products',
-        icon: LucidePackage,
-        children: [
-          { label: 'Add', route: '/catalog/products/add' },
-          { label: 'Manage', route: '/catalog/products/manage' },
-        ],
-      },
-      { label: 'Vendors', icon: LucideBriefcase, 
-        children: [
-          { label: 'Add', route: '/catalog/vendors/add' },
-          { label: 'Manage', route: '/catalog/vendors/manage' },
-        ] 
-      },
-    ],
+      { label: 'Locker Units', icon: LucideLock, route: '/lockers/units/manage' },
+      { label: 'Locker Sizes', icon: LucideLock, route: '/lockers/sizes/manage' },
+    ]
   },
-  {
-    label: 'Lockers',
-    icon: LucideLock,
+/* Inventory Managment */
+  { label: 'Catalog',   icon: LucideTag,
     children: [
-      { label: 'Add New', icon: LucideCirclePlus, route: '/lockers/new' },
-      { label: 'Manage', icon: LucideSettings, route: '/lockers/manage' },
+      { label: 'Products', icon: LucidePackage,  route: '/catalog/products/manage' },
+      { label: 'Vendors', icon: LucideBriefcase, route: '/catalog/vendors/manage' },
     ],
   },
   'divider',
-  { label: 'Inventory', icon: LucideBox, route: '/inventory' },
+
   { label: 'Transactions', icon: LucideReceiptText, route: '/transactions' },
   { label: 'Users', icon: LucideUsers, route: '/users' },
   { label: 'Alerts', icon: LucideBell, route: '/alerts', badge: 3 },

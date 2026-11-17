@@ -9,14 +9,17 @@
       </div>
       <div class="flex gap-2.5">
         @if (isEdit()) {
-          <a routerLink="/catalog/products/manage"
-            class="pt-2.25 pr-4.5 pb-2.25 pl-4.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded text-zinc-600 dark:text-zinc-400 font-sans text-[0.8125rem] cursor-pointer transition-all duration-200 no-underline">Back
-            to list</a>
+        <a routerLink="/catalog/products/manage"
+          class="pt-2.25 pr-4.5 pb-2.25 pl-4.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded text-zinc-600 dark:text-zinc-400 font-sans text-[0.8125rem] cursor-pointer transition-all duration-200 no-underline">Back
+          to list</a>
         }
         <button type="button" (click)="onDiscard()" [disabled]="saving() || loadingProduct()"
-          class="pt-2.25 pr-4.5 pb-2.25 pl-4.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded text-zinc-600 dark:text-zinc-400 font-sans text-[0.8125rem] cursor-pointer transition-all duration-200 disabled:opacity-60">Discard</button><button
-          type="submit" [disabled]="saving() || loadingProduct()"
-          class="pt-2.25 pr-5 pb-2.25 pl-5 bg-emerald-500 border-0 rounded text-zinc-950 font-sans text-[0.8125rem] font-semibold cursor-pointer tracking-wide shadow-md shadow-emerald-500/20 transition-all duration-200 hover:bg-emerald-600 disabled:cursor-wait disabled:opacity-60">{{ saving() ? 'Saving…' : isEdit() ? 'Save Changes' : 'Save Product' }}</button></div>
+          class="pt-2.25 pr-4.5 pb-2.25 pl-4.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded text-zinc-600 dark:text-zinc-400 font-sans text-[0.8125rem] cursor-pointer transition-all duration-200 disabled:opacity-60">Discard</button>
+
+        <button type="submit" [disabled]="saving() || loadingProduct()"
+          class="pt-2.25 pr-5 pb-2.25 pl-5 bg-emerald-500 border-0 rounded text-zinc-950 font-sans text-[0.8125rem] font-semibold cursor-pointer tracking-wide shadow-md shadow-emerald-500/20 transition-all duration-200 hover:bg-emerald-600 disabled:cursor-wait disabled:opacity-60">{{
+          saving() ? 'Saving…' : isEdit() ? 'Save Changes' : 'Save Product' }}</button>
+      </div>
     </div>
 
     <app-toast [message]="error()" type="error" (closed)="error.set(null)" />
@@ -28,7 +31,8 @@
       <div class="pt-4 pr-6 pb-4 pl-6 border-b border-b-zinc-200 dark:border-b-zinc-800 flex items-center gap-3">
         <div
           class="w-6 h-6 rounded-full bg-emerald-500/12 border border-emerald-500/30 flex items-center justify-center shrink-0">
-          <span class="font-mono text-[0.625rem] font-semibold text-emerald-500">1</span></div>
+          <span class="font-mono text-[0.625rem] font-semibold text-emerald-500">1</span>
+        </div>
         <div>
           <div class="font-sans text-[0.8125rem] font-semibold text-zinc-950 dark:text-zinc-100 mb-0.5">Basic
             Information</div>
@@ -37,26 +41,31 @@
       </div>
       <div class="p-6">
         <div class="form-grid grid grid-cols-1 min-[701px]:grid-cols-2 gap-y-4.5 gap-x-6">
-          <div><label for="name"
+          <div>
+            <label for="name"
               class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Product
-              Name *</label><input id="name" formControlName="name" placeholder="e.g. Spoke Smart Locker Unit L1"
+              Name *</label>
+            <input id="name" formControlName="name" placeholder="e.g. Spoke Smart Locker Unit L1"
               [attr.aria-invalid]="invalid('name')"
               class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
-              [class]="invalid('name') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'"
-              type="text">
+              [class]="invalid('name') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="text">
             @if (invalid('name')) {
-              <p class="mt-1 text-xs text-red-500">
-                @if (f.name.hasError('required')) { Product name is required. }
-                @else if (f.name.hasError('maxlength')) { Product name must be 120 characters or fewer. }
-              </p>
+            <p class="mt-1 text-xs text-red-500">
+              @if (f.name.hasError('required')) { Product name is required. }
+              @else if (f.name.hasError('maxlength')) { Product name must be 120 characters or fewer. }
+            </p>
             }
           </div>
-          <div><label for="sku"
+          <div>
+            <label for="sku"
               class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Internal
-              SKU</label><input id="sku" formControlName="sku" placeholder="e.g. SL-L1-001"
+              SKU</label>
+            <input id="sku" formControlName="sku" placeholder="e.g. SL-L1-001"
               class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border border-zinc-200 dark:border-zinc-800 rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
-              type="text"></div>
-          <div><label for="description"
+              type="text">
+          </div>
+          <div>
+            <label for="description"
               class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Description</label><textarea
               id="description" formControlName="description"
               placeholder="Describe the product — features, dimensions, use case…" rows="3"
@@ -69,29 +78,30 @@
               type="text"></div>
           <div><label for="category"
               class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Category
-              *</label><select id="category" formControlName="category"
-              [attr.aria-invalid]="invalid('category')"
+              *</label>
+            <select id="category" formControlName="category" [attr.aria-invalid]="invalid('category')"
               class="focus:border-emerald-500 dark:focus:border-emerald-500 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-9 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200 cursor-pointer"
               [class]="invalid('category') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'">
               <option value="" disabled>Select category…</option>
               @for (c of categories; track c.value) {
-                <option [value]="c.value">{{ c.label }}</option>
+              <option [value]="c.value">{{ c.label }}</option>
               }
             </select>
             @if (invalid('category')) {
-              <p class="mt-1 text-xs text-red-500">Category is required.</p>
+            <p class="mt-1 text-xs text-red-500">Category is required.</p>
             }
           </div>
           <div><label
               class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Status</label>
             <div class="flex gap-2 flex-wrap" role="radiogroup" aria-label="Status">
               @for (s of statuses; track s.value) {
-                <button type="button" role="radio" (click)="setStatus(s.value)"
-                  [attr.aria-checked]="f.status.value === s.value"
-                  class="pt-1.75 pr-4 pb-1.75 pl-4 rounded border font-sans text-xs cursor-pointer transition-all duration-200"
-                  [class]="f.status.value === s.value
+              <button type="button" role="radio" (click)="setStatus(s.value)"
+                [attr.aria-checked]="f.status.value === s.value"
+                class="pt-1.75 pr-4 pb-1.75 pl-4 rounded border font-sans text-xs cursor-pointer transition-all duration-200"
+                [class]="f.status.value === s.value
                     ? 'border-emerald-500 bg-emerald-500/10 text-emerald-500 font-medium'
-                    : 'border-zinc-200 dark:border-zinc-800 bg-white/3 text-zinc-600 dark:text-zinc-400 font-normal'">{{ s.label }}</button>
+                    : 'border-zinc-200 dark:border-zinc-800 bg-white/3 text-zinc-600 dark:text-zinc-400 font-normal'">{{
+                s.label }}</button>
               }
             </div>
           </div>
@@ -101,39 +111,40 @@
                 Image</label>
               <input id="image" type="file" class="sr-only" [accept]="imageTypes" (change)="onImageSelected($event)">
               @if (imagePreview(); as src) {
-                <div class="relative inline-flex items-center gap-4 border border-zinc-200 dark:border-zinc-800 rounded p-3 bg-white/2">
-                  <img [src]="src" alt="Product image preview" class="h-24 w-24 rounded object-cover">
-                  <div class="font-sans text-xs text-zinc-600 dark:text-zinc-400">
-                    <div class="font-medium text-zinc-950 dark:text-zinc-100">{{ f.image.value?.name ?? 'Current image' }}</div>
-                    <label for="image" class="text-emerald-500 cursor-pointer hover:underline">Replace image</label>
+              <div
+                class="relative inline-flex items-center gap-4 border border-zinc-200 dark:border-zinc-800 rounded p-3 bg-white/2">
+                <img [src]="src" alt="Product image preview" class="h-24 w-24 rounded object-cover">
+                <div class="font-sans text-xs text-zinc-600 dark:text-zinc-400">
+                  <div class="font-medium text-zinc-950 dark:text-zinc-100">{{ f.image.value?.name ?? 'Current image' }}
                   </div>
-                  <button type="button" (click)="clearImage()" aria-label="Remove image"
-                    class="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-500 hover:text-red-500 cursor-pointer">
-                    <svg lucideX class="size-3.5" aria-hidden="true"></svg>
-                  </button>
+                  <label for="image" class="text-emerald-500 cursor-pointer hover:underline">Replace image</label>
                 </div>
+                <button type="button" (click)="clearImage()" aria-label="Remove image"
+                  class="absolute -top-2 -right-2 flex size-6 items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-500 hover:text-red-500 cursor-pointer">
+                  <svg lucideX class="size-3.5" aria-hidden="true"></svg>
+                </button>
+              </div>
               } @else {
-                <label for="image"
-                  (dragover)="onDragOver($event)" (dragleave)="onDragLeave()" (drop)="onDrop($event)"
-                  class="border border-dashed rounded pt-7 pr-4 pb-7 pl-4 flex flex-col items-center gap-2 cursor-pointer bg-white/2 transition-all duration-200 hover:border-emerald-500 hover:bg-emerald-500/4"
-                  [class]="dragging() ? 'border-emerald-500 bg-emerald-500/4' : 'border-zinc-200 dark:border-zinc-800'">
-                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-                    <rect x="1" y="5" width="26" height="20" rx="2" stroke="currentColor" stroke-width="1.4"
-                      class="stroke-zinc-500"></rect>
-                    <circle cx="9" cy="11" r="2.5" stroke="currentColor" stroke-width="1.4" class="stroke-zinc-500">
-                    </circle>
-                    <path d="M1 19l7-6 5 5 4-3 10 8" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"
-                      class="stroke-zinc-500"></path>
-                    <path d="M19 1v8M15 5l4-4 4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
-                      stroke-linejoin="round" class="stroke-emerald-500"></path>
-                  </svg>
-                  <div class="font-sans text-xs text-zinc-600 dark:text-zinc-400 text-center">Drop image here or <span
-                      class="text-emerald-500">browse</span></div>
-                  <div class="font-mono text-[0.625rem] text-zinc-500 tracking-wide">PNG · JPG · WEBP · max 4 MB</div>
-                </label>
+              <label for="image" (dragover)="onDragOver($event)" (dragleave)="onDragLeave()" (drop)="onDrop($event)"
+                class="border border-dashed rounded pt-7 pr-4 pb-7 pl-4 flex flex-col items-center gap-2 cursor-pointer bg-white/2 transition-all duration-200 hover:border-emerald-500 hover:bg-emerald-500/4"
+                [class]="dragging() ? 'border-emerald-500 bg-emerald-500/4' : 'border-zinc-200 dark:border-zinc-800'">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                  <rect x="1" y="5" width="26" height="20" rx="2" stroke="currentColor" stroke-width="1.4"
+                    class="stroke-zinc-500"></rect>
+                  <circle cx="9" cy="11" r="2.5" stroke="currentColor" stroke-width="1.4" class="stroke-zinc-500">
+                  </circle>
+                  <path d="M1 19l7-6 5 5 4-3 10 8" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"
+                    class="stroke-zinc-500"></path>
+                  <path d="M19 1v8M15 5l4-4 4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                    stroke-linejoin="round" class="stroke-emerald-500"></path>
+                </svg>
+                <div class="font-sans text-xs text-zinc-600 dark:text-zinc-400 text-center">Drop image here or <span
+                    class="text-emerald-500">browse</span></div>
+                <div class="font-mono text-[0.625rem] text-zinc-500 tracking-wide">PNG · JPG · WEBP · max 4 MB</div>
+              </label>
               }
               @if (imageError(); as msg) {
-                <p class="mt-1 text-xs text-red-500">{{ msg }}</p>
+              <p class="mt-1 text-xs text-red-500">{{ msg }}</p>
               }
             </div>
           </div>
@@ -147,7 +158,8 @@
       <div class="pt-4 pr-6 pb-4 pl-6 border-b border-b-zinc-200 dark:border-b-zinc-800 flex items-center gap-3">
         <div
           class="w-6 h-6 rounded-full bg-emerald-500/12 border border-emerald-500/30 flex items-center justify-center shrink-0">
-          <span class="font-mono text-[0.625rem] font-semibold text-emerald-500">2</span></div>
+          <span class="font-mono text-[0.625rem] font-semibold text-emerald-500">2</span>
+        </div>
         <div>
           <div class="font-sans text-[0.8125rem] font-semibold text-zinc-950 dark:text-zinc-100 mb-0.5">Sales
             Information</div>
@@ -162,7 +174,7 @@
               Unit</label><select id="sellingUnit" formControlName="sellingUnit"
               class="focus:border-emerald-500 dark:focus:border-emerald-500 w-full box-border bg-white/4 border border-zinc-200 dark:border-zinc-800 rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-9 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200 cursor-pointer">
               @for (u of sellingUnits; track u.value) {
-                <option [value]="u.value">{{ u.label }}</option>
+              <option [value]="u.value">{{ u.label }}</option>
               }
             </select></div>
           <div><label for="sellingPrice"
@@ -176,22 +188,23 @@
                 [class]="invalid('sellingPrice') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'"
                 type="number"></div>
             @if (invalid('sellingPrice')) {
-              <p class="mt-1 text-xs text-red-500">
-                @if (f.sellingPrice.hasError('required')) { Selling price is required. }
-                @else if (f.sellingPrice.hasError('min')) { Selling price cannot be negative. }
-              </p>
+            <p class="mt-1 text-xs text-red-500">
+              @if (f.sellingPrice.hasError('required')) { Selling price is required. }
+              @else if (f.sellingPrice.hasError('min')) { Selling price cannot be negative. }
+            </p>
             }
           </div>
           <div><label
               class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Taxable</label>
             <div class="flex gap-2 flex-wrap" role="radiogroup" aria-label="Taxable">
               @for (opt of [{ value: true, label: 'Yes' }, { value: false, label: 'No' }]; track opt.label) {
-                <button type="button" role="radio" (click)="setTaxable(opt.value)"
-                  [attr.aria-checked]="f.taxable.value === opt.value"
-                  class="pt-1.75 pr-4 pb-1.75 pl-4 rounded border font-sans text-xs cursor-pointer transition-all duration-200"
-                  [class]="f.taxable.value === opt.value
+              <button type="button" role="radio" (click)="setTaxable(opt.value)"
+                [attr.aria-checked]="f.taxable.value === opt.value"
+                class="pt-1.75 pr-4 pb-1.75 pl-4 rounded border font-sans text-xs cursor-pointer transition-all duration-200"
+                [class]="f.taxable.value === opt.value
                     ? 'border-emerald-500 bg-emerald-500/10 text-emerald-500 font-medium'
-                    : 'border-zinc-200 dark:border-zinc-800 bg-white/3 text-zinc-600 dark:text-zinc-400 font-normal'">{{ opt.label }}</button>
+                    : 'border-zinc-200 dark:border-zinc-800 bg-white/3 text-zinc-600 dark:text-zinc-400 font-normal'">{{
+                opt.label }}</button>
               }
             </div>
           </div>
@@ -205,7 +218,8 @@
       <div class="pt-4 pr-6 pb-4 pl-6 border-b border-b-zinc-200 dark:border-b-zinc-800 flex items-center gap-3">
         <div
           class="w-6 h-6 rounded-full bg-emerald-500/12 border border-emerald-500/30 flex items-center justify-center shrink-0">
-          <span class="font-mono text-[0.625rem] font-semibold text-emerald-500">3</span></div>
+          <span class="font-mono text-[0.625rem] font-semibold text-emerald-500">3</span>
+        </div>
         <div>
           <div class="font-sans text-[0.8125rem] font-semibold text-zinc-950 dark:text-zinc-100 mb-0.5">Vendor &amp;
             Ordering Information</div>
@@ -220,12 +234,12 @@
               class="focus:border-emerald-500 dark:focus:border-emerald-500 w-full box-border bg-white/4 border border-zinc-200 dark:border-zinc-800 rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-9 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200 cursor-pointer">
               <option value="">Select vendor…</option>
               @for (v of vendors(); track v.id) {
-                <option [value]="v.id">{{ v.name }}</option>
+              <option [value]="v.id">{{ v.name }}</option>
               }
               <option [value]="NEW_VENDOR" class="text-emerald-500">+ Create new…</option>
             </select>
             @if (vendorsError(); as msg) {
-              <p class="mt-1 text-xs text-red-500">Couldn't load vendors: {{ msg }}</p>
+            <p class="mt-1 text-xs text-red-500">Couldn't load vendors: {{ msg }}</p>
             }
           </div>
           <div><label for="vendorSku"
@@ -238,19 +252,18 @@
               Unit</label><select id="purchaseUnit" formControlName="purchaseUnit"
               class="focus:border-emerald-500 dark:focus:border-emerald-500 w-full box-border bg-white/4 border border-zinc-200 dark:border-zinc-800 rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-9 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200 cursor-pointer">
               @for (u of purchaseUnits; track u.value) {
-                <option [value]="u.value">{{ u.label }}</option>
+              <option [value]="u.value">{{ u.label }}</option>
               }
             </select></div>
           <div><label for="qtyPerPurchaseUnit"
               class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Quantity
               per Purchase Unit</label><input id="qtyPerPurchaseUnit" formControlName="qtyPerPurchaseUnit"
-              placeholder="e.g. 12" min="1" step="1"
-              [attr.aria-invalid]="invalid('qtyPerPurchaseUnit')"
+              placeholder="e.g. 12" min="1" step="1" [attr.aria-invalid]="invalid('qtyPerPurchaseUnit')"
               class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
               [class]="invalid('qtyPerPurchaseUnit') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'"
               type="number">
             @if (invalid('qtyPerPurchaseUnit')) {
-              <p class="mt-1 text-xs text-red-500">Must be at least 1.</p>
+            <p class="mt-1 text-xs text-red-500">Must be at least 1.</p>
             }
           </div>
           <div><label for="purchaseCost"
@@ -264,19 +277,18 @@
                 [class]="invalid('purchaseCost') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'"
                 type="number"></div>
             @if (invalid('purchaseCost')) {
-              <p class="mt-1 text-xs text-red-500">Purchase cost cannot be negative.</p>
+            <p class="mt-1 text-xs text-red-500">Purchase cost cannot be negative.</p>
             }
           </div>
           <div><label for="minOrderQty"
               class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Minimum
               Order Quantity</label><input id="minOrderQty" formControlName="minOrderQty" placeholder="e.g. 5" min="0"
-              step="1"
-              [attr.aria-invalid]="invalid('minOrderQty')"
+              step="1" [attr.aria-invalid]="invalid('minOrderQty')"
               class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
               [class]="invalid('minOrderQty') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'"
               type="number">
             @if (invalid('minOrderQty')) {
-              <p class="mt-1 text-xs text-red-500">Minimum order quantity cannot be negative.</p>
+            <p class="mt-1 text-xs text-red-500">Minimum order quantity cannot be negative.</p>
             }
           </div>
           <div><label for="reorderUrl"
@@ -284,10 +296,9 @@
               URL</label><input id="reorderUrl" formControlName="reorderUrl" placeholder="https://vendor.com/reorder/…"
               [attr.aria-invalid]="invalid('reorderUrl')"
               class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
-              [class]="invalid('reorderUrl') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'"
-              type="url">
+              [class]="invalid('reorderUrl') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="url">
             @if (invalid('reorderUrl')) {
-              <p class="mt-1 text-xs text-red-500">Enter a full URL starting with http:// or https://.</p>
+            <p class="mt-1 text-xs text-red-500">Enter a full URL starting with http:// or https://.</p>
             }
           </div>
           <div><label for="orderingNotes"
@@ -303,30 +314,31 @@
     <div class="flex justify-end gap-2.5 pb-2"><button type="button" (click)="onDiscard()" [disabled]="saving()"
         class="pt-2.25 pr-4.5 pb-2.25 pl-4.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded text-zinc-600 dark:text-zinc-400 font-sans text-[0.8125rem] cursor-pointer disabled:opacity-60">Discard</button><button
         type="submit" [disabled]="saving()"
-        class="pt-2.25 pr-5 pb-2.25 pl-5 bg-emerald-500 border-0 rounded text-zinc-950 font-sans text-[0.8125rem] font-semibold cursor-pointer tracking-wide shadow-md shadow-emerald-500/20 hover:bg-emerald-600 disabled:cursor-wait disabled:opacity-60">{{ saving() ? 'Saving…' : isEdit() ? 'Save Changes' : 'Save Product' }}</button></div>
+        class="pt-2.25 pr-5 pb-2.25 pl-5 bg-emerald-500 border-0 rounded text-zinc-950 font-sans text-[0.8125rem] font-semibold cursor-pointer tracking-wide shadow-md shadow-emerald-500/20 hover:bg-emerald-600 disabled:cursor-wait disabled:opacity-60">{{
+        saving() ? 'Saving…' : isEdit() ? 'Save Changes' : 'Save Product' }}</button></div>
   </form>
 </main>
 
 <!-- ================= Create Vendor overlay ================= -->
 @if (vendorOverlay()) {
-  <div animate.enter="backdrop-enter" animate.leave="backdrop-leave"
-    class="fixed inset-0 z-50 bg-zinc-950/60 backdrop-blur-sm" (click)="closeVendorOverlay()" aria-hidden="true"></div>
-  <div role="dialog" aria-modal="true" aria-labelledby="vendor-overlay-title"
-    animate.enter="dialog-enter" animate.leave="dialog-leave"
-    class="fixed inset-5 z-50 flex flex-col overflow-hidden rounded-lg border border-emerald-500 bg-zinc-100 dark:bg-zinc-950 shadow-[0_0_0_1px_rgba(16,185,129,0.35),0_0_24px_rgba(16,185,129,0.45),0_0_64px_rgba(16,185,129,0.2)]">
-    <div
-      class="shrink-0 flex items-center justify-between gap-4 pt-4 pr-5 pb-4 pl-6 border-b border-b-zinc-200 dark:border-b-zinc-800 bg-white dark:bg-zinc-900">
-      <div>
-        <div class="font-mono text-[0.625rem] tracking-widest uppercase text-emerald-500 mb-0.5">Catalog · Vendors</div>
-        <h2 id="vendor-overlay-title"
-          class="font-sans text-lg font-semibold text-zinc-950 dark:text-zinc-100 m-0 tracking-tight">Add Vendor</h2>
-      </div>
-      <button type="button" (click)="closeVendorOverlay()" aria-label="Close"
-        class="flex size-9 items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-500 hover:text-red-500 hover:border-red-500/40 cursor-pointer transition-all duration-200">
-        <svg lucideX class="size-4" aria-hidden="true"></svg>
-      </button>
+<div animate.enter="backdrop-enter" animate.leave="backdrop-leave"
+  class="fixed inset-0 z-50 bg-zinc-950/60 backdrop-blur-sm" (click)="closeVendorOverlay()" aria-hidden="true"></div>
+<div role="dialog" aria-modal="true" aria-labelledby="vendor-overlay-title" animate.enter="dialog-enter"
+  animate.leave="dialog-leave"
+  class="fixed inset-5 z-50 flex flex-col overflow-hidden rounded-lg border border-emerald-500 bg-zinc-100 dark:bg-zinc-950 shadow-[0_0_0_1px_rgba(16,185,129,0.35),0_0_24px_rgba(16,185,129,0.45),0_0_64px_rgba(16,185,129,0.2)]">
+  <div
+    class="shrink-0 flex items-center justify-between gap-4 pt-4 pr-5 pb-4 pl-6 border-b border-b-zinc-200 dark:border-b-zinc-800 bg-white dark:bg-zinc-900">
+    <div>
+      <div class="font-mono text-[0.625rem] tracking-widest uppercase text-emerald-500 mb-0.5">Catalog · Vendors</div>
+      <h2 id="vendor-overlay-title"
+        class="font-sans text-lg font-semibold text-zinc-950 dark:text-zinc-100 m-0 tracking-tight">Add Vendor</h2>
     </div>
-    <app-add-vendor [embedded]="true" class="flex-1 min-h-0 flex flex-col overflow-hidden"
-      (saved)="onVendorCreated($event)" (cancelled)="closeVendorOverlay()" />
+    <button type="button" (click)="closeVendorOverlay()" aria-label="Close"
+      class="flex size-9 items-center justify-center rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-500 hover:text-red-500 hover:border-red-500/40 cursor-pointer transition-all duration-200">
+      <svg lucideX class="size-4" aria-hidden="true"></svg>
+    </button>
   </div>
+  <app-add-vendor [embedded]="true" class="flex-1 min-h-0 flex flex-col overflow-hidden"
+    (saved)="onVendorCreated($event)" (cancelled)="closeVendorOverlay()" />
+</div>
 }

@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import { ApiCallsService } from '../../../../services/apicalls.service';
 import { Option, VendorRow, VendorStatus } from '../../../../models/site';
 import { Toast } from '../../../../components/toast/toast';
+import { FunctionsService } from '../../../../services/functions.service';
 
 const SCHEMA = 'catalog';
 
@@ -21,9 +22,10 @@ export const VENDOR_STATUSES: Option<VendorStatus>[] = [
   host: { class: 'block' },
 })
 export class AddVendor implements OnInit {
-  private fb = inject(NonNullableFormBuilder);
-  private api = inject(ApiCallsService);
-  private route = inject(ActivatedRoute);
+  private fb      = inject(NonNullableFormBuilder);
+  private api     = inject(ApiCallsService);
+  private route   = inject(ActivatedRoute);
+  private fs      = inject(FunctionsService);
 
   readonly statuses = VENDOR_STATUSES;
   /** When true (e.g. inside a popup), hides the page title row — the host supplies its own header. */
@@ -84,6 +86,7 @@ export class AddVendor implements OnInit {
   }
 
   private async loadVendor(id: string) {
+    this.fs.show();
     this.loadingVendor.set(true);
     this.form.disable();
     try {
@@ -103,12 +106,14 @@ export class AddVendor implements OnInit {
     } catch (err) {
       this.error.set(this.describeError(err));
     } finally {
+      this.fs.hide();
       this.loadingVendor.set(false);
       this.form.enable();
     }
   }
 
   async onSubmit() {
+    this.fs.show();
     this.error.set(null);
     this.success.set(null);
     if (this.form.invalid) {
@@ -131,6 +136,7 @@ export class AddVendor implements OnInit {
     } catch (err) {
       this.error.set(this.describeError(err));
     } finally {
+      this.fs.hide();
       this.saving.set(false);
       this.form.enable();
     }
@@ -138,6 +144,7 @@ export class AddVendor implements OnInit {
 
   /** POST a new vendor, or PATCH the one being edited. */
   private async saveVendor(): Promise<VendorRow> {
+    this.fs.show();
     const v = this.form.getRawValue();
     const text = (s: string) => (s.trim() === '' ? null : s.trim());
     const digits = v.phone.replace(/\D/g, '');
@@ -156,6 +163,7 @@ export class AddVendor implements OnInit {
         headers: { Prefer: 'return=representation' },
       }),
     );
+    this.fs.hide();
     if (!vendor) throw new Error('Vendor not found.');
     return vendor as VendorRow;
   }
