@@ -67,3 +67,18 @@ export interface VendorRow {
 
 /** Columns shown in the vendors manage table. */
 export type VendorListRow = Pick<VendorRow, 'id' | 'name' | 'contact' | 'phone' | 'email'>;
+
+// ---------- Locker setup ----------
+
+export type CompartmentShape = 'cylindrical' | 'rectangular';
+
+/** Row shape of lockers.compartments */
+export interface CompartmentRow {
+  id: string;
+  label: string;
+  shape: CompartmentShape;
+  width: number | null;
+  height: number | null;
+  diameter: number | null;
+  depth: number | null;
+}

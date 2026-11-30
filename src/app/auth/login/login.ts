@@ -77,6 +77,7 @@ export class LoginComponent {
         }
       } catch (error: any) {
         console.error('Login error:', error);
+        this.error = error.message || 'Login failed';
       } finally {
         // Reset loading state
         this.loading = false;

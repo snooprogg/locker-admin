@@ -1,9 +1,9 @@
 
-import { ChangeDetectionStrategy,Component,effect,inject,input,model,output,signal,untracked} from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, model, output, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
-import { LucideBell, LucideBox, LucideBriefcase, LucideChevronDown, LucideChevronLeft, LucideCirclePlus,LucideDynamicIcon,LucideIcon,LucideLayoutGrid,LucideLock,LucideLogOut,LucidePackage,LucideReceiptText,LucideSettings,LucideTag,LucideUsers } from '@lucide/angular';
+import { LucideBell, LucideBox, LucideBriefcase, LucideChevronDown, LucideChevronLeft, LucideCirclePlus, LucideDynamicIcon, LucideIcon, LucideLayoutGrid, LucideLock, LucideLogOut, LucidePackage, LucideReceiptText, LucideSettings, LucideTag, LucideUsers } from '@lucide/angular';
 
 export interface NavItem {
   label: string;
@@ -20,18 +20,20 @@ export interface NavItem {
 export type NavEntry = NavItem | 'divider';
 
 export const DEFAULT_NAV: NavEntry[] = [
-  { label: 'Overview',  icon: LucideLayoutGrid, route: '/home', exact: true },
+  { label: 'Overview', icon: LucideLayoutGrid, route: '/home', exact: true },
   'divider',
-  { label: 'hardware', icon: LucideSettings,
+  {
+    label: 'hardware', icon: LucideSettings,
     children: [
-      { label: 'Locker Units', icon: LucideLock, route: '/lockers/units/manage' },
-      { label: 'Locker Sizes', icon: LucideLock, route: '/lockers/sizes/manage' },
+      { label: 'Locker Units', icon: LucideLock, route: '/hardware/units/manage' },
+      { label: 'Compartment Sizes', icon: LucideLock, route: '/hardware/compartment-sizes/manage' },
     ]
   },
-/* Inventory Managment */
-  { label: 'Catalog',   icon: LucideTag,
+  /* Inventory Managment */
+  {
+    label: 'Catalog', icon: LucideTag,
     children: [
-      { label: 'Products', icon: LucidePackage,  route: '/catalog/products/manage' },
+      { label: 'Products', icon: LucidePackage, route: '/catalog/products/manage' },
       { label: 'Vendors', icon: LucideBriefcase, route: '/catalog/vendors/manage' },
     ],
   },

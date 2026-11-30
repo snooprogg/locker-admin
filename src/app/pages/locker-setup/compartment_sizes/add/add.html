@@ -1,0 +1,167 @@
+<main class="flex-1 overflow-y-auto p-6 flex flex-col gap-5">
+  <form novalidate [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-5">
+    <div class="flex items-end justify-between flex-wrap gap-3">
+      <div>
+        <div class="font-mono text-[0.625rem] tracking-widest uppercase text-emerald-500 mb-1">Hardware · Locker Sizes</div>
+        <h1
+          class="font-sans text-2xl font-semibold text-zinc-950 dark:text-zinc-100 m-0 tracking-tight transition-all duration-200">
+          {{ isEdit() ? 'Edit Compartment' : 'Add Compartment' }}</h1>
+      </div>
+      <div class="flex gap-2.5">
+        @if (isEdit()) {
+        <a routerLink="/hardware/compartment-sizes/manage"
+          class="pt-2.25 pr-4.5 pb-2.25 pl-4.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded text-zinc-600 dark:text-zinc-400 font-sans text-[0.8125rem] cursor-pointer transition-all duration-200 no-underline">Back
+          to list</a>
+        }
+        <button type="button" (click)="onDiscard()" [disabled]="saving() || loadingCompartment()"
+          class="pt-2.25 pr-4.5 pb-2.25 pl-4.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded text-zinc-600 dark:text-zinc-400 font-sans text-[0.8125rem] cursor-pointer transition-all duration-200 disabled:opacity-60">Discard</button>
+
+        <button type="submit" [disabled]="saving() || loadingCompartment()"
+          class="pt-2.25 pr-5 pb-2.25 pl-5 bg-emerald-500 border-0 rounded text-zinc-950 font-sans text-[0.8125rem] font-semibold cursor-pointer tracking-wide shadow-md shadow-emerald-500/20 transition-all duration-200 hover:bg-emerald-600 disabled:cursor-wait disabled:opacity-60">{{
+          saving() ? 'Saving…' : isEdit() ? 'Save Changes' : 'Save Compartment' }}</button>
+      </div>
+    </div>
+
+    <app-toast [message]="error()" type="error" (closed)="error.set(null)" />
+    <app-toast [message]="success()" type="success" (closed)="success.set(null)" />
+
+    <!-- ================= 1. Compartment Details ================= -->
+    <div
+      class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md overflow-hidden transition-all duration-200">
+      <div class="pt-4 pr-6 pb-4 pl-6 border-b border-b-zinc-200 dark:border-b-zinc-800 flex items-center gap-3">
+        <div
+          class="w-6 h-6 rounded-full bg-emerald-500/12 border border-emerald-500/30 flex items-center justify-center shrink-0">
+          <span class="font-mono text-[0.625rem] font-semibold text-emerald-500">1</span>
+        </div>
+        <div>
+          <div class="font-sans text-[0.8125rem] font-semibold text-zinc-950 dark:text-zinc-100 mb-0.5">Compartment
+            Details</div>
+          <div class="font-sans text-xs text-zinc-500 mb-5">How this compartment size is named and what shape it is</div>
+        </div>
+      </div>
+      <div class="p-6">
+        <div class="form-grid grid grid-cols-1 min-[701px]:grid-cols-2 gap-y-4.5 gap-x-6">
+          <div>
+            <label for="label"
+              class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Label
+              *</label>
+            <input id="label" formControlName="label" placeholder="e.g. Medium" [attr.aria-invalid]="invalid('label')"
+              class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
+              [class]="invalid('label') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="text">
+            @if (invalid('label')) {
+            <p class="mt-1 text-xs text-red-500">
+              @if (f.label.hasError('required')) { Label is required. }
+              @else if (f.label.hasError('maxlength')) { Label must be 120 characters or fewer. }
+            </p>
+            }
+          </div>
+          <div>
+            <label for="shape"
+              class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Shape
+              *</label>
+            <select id="shape" formControlName="shape" [attr.aria-invalid]="invalid('shape')"
+              class="focus:border-emerald-500 dark:focus:border-emerald-500 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-9 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200 cursor-pointer"
+              [class]="invalid('shape') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'">
+              <option value="" disabled>Select shape…</option>
+              @for (s of shapes; track s.value) {
+              <option [value]="s.value">{{ s.label }}</option>
+              }
+            </select>
+            @if (invalid('shape')) {
+            <p class="mt-1 text-xs text-red-500">Shape is required.</p>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 2. Dimensions ================= -->
+    <div
+      class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md overflow-hidden transition-all duration-200">
+      <div class="pt-4 pr-6 pb-4 pl-6 border-b border-b-zinc-200 dark:border-b-zinc-800 flex items-center gap-3">
+        <div
+          class="w-6 h-6 rounded-full bg-emerald-500/12 border border-emerald-500/30 flex items-center justify-center shrink-0">
+          <span class="font-mono text-[0.625rem] font-semibold text-emerald-500">2</span>
+        </div>
+        <div>
+          <div class="font-sans text-[0.8125rem] font-semibold text-zinc-950 dark:text-zinc-100 mb-0.5">Dimensions</div>
+          <div class="font-sans text-xs text-zinc-500 mb-5">
+            @switch (shape()) {
+              @case ('cylindrical') { Cylindrical compartments need a diameter and depth, in millimeters }
+              @case ('rectangular') { Rectangular compartments need a width, height, and depth, in millimeters }
+              @default { Choose a shape to see the dimensions it needs }
+            }
+          </div>
+        </div>
+      </div>
+      <div class="p-6">
+        <div class="form-grid grid grid-cols-1 min-[701px]:grid-cols-2 gap-y-4.5 gap-x-6">
+          @if (shape() === 'rectangular') {
+          <div>
+            <label for="width"
+              class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Width
+              (mm) *</label>
+            <input id="width" formControlName="width" placeholder="0.0" min="0" step="0.1"
+              [attr.aria-invalid]="invalid('width')"
+              class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
+              [class]="invalid('width') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="number">
+            @if (invalid('width')) {
+            <p class="mt-1 text-xs text-red-500">
+              @if (f.width.hasError('required')) { Width is required for rectangular compartments. }
+              @else if (f.width.hasError('min')) { Width must be greater than 0. }
+            </p>
+            }
+          </div>
+          <div>
+            <label for="height"
+              class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Height
+              (mm) *</label>
+            <input id="height" formControlName="height" placeholder="0.0" min="0" step="0.1"
+              [attr.aria-invalid]="invalid('height')"
+              class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
+              [class]="invalid('height') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="number">
+            @if (invalid('height')) {
+            <p class="mt-1 text-xs text-red-500">
+              @if (f.height.hasError('required')) { Height is required for rectangular compartments. }
+              @else if (f.height.hasError('min')) { Height must be greater than 0. }
+            </p>
+            }
+          </div>
+          }
+          @if (shape() === 'cylindrical') {
+          <div>
+            <label for="diameter"
+              class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Diameter
+              (mm) *</label>
+            <input id="diameter" formControlName="diameter" placeholder="0.0" min="0" step="0.1"
+              [attr.aria-invalid]="invalid('diameter')"
+              class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
+              [class]="invalid('diameter') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="number">
+            @if (invalid('diameter')) {
+            <p class="mt-1 text-xs text-red-500">
+              @if (f.diameter.hasError('required')) { Diameter is required for cylindrical compartments. }
+              @else if (f.diameter.hasError('min')) { Diameter must be greater than 0. }
+            </p>
+            }
+          </div>
+          }
+          <div>
+            <label for="depth"
+              class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Depth
+              (mm) *</label>
+            <input id="depth" formControlName="depth" placeholder="0.0" min="0" step="0.1"
+              [attr.aria-invalid]="invalid('depth')"
+              class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
+              [class]="invalid('depth') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="number">
+            @if (invalid('depth')) {
+            <p class="mt-1 text-xs text-red-500">
+              @if (f.depth.hasError('required')) { Depth is required. }
+              @else if (f.depth.hasError('min')) { Depth must be greater than 0. }
+            </p>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</main>
