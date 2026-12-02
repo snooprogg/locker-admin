@@ -82,3 +82,18 @@ export interface CompartmentRow {
   diameter: number | null;
   depth: number | null;
 }
+
+/** Row shape of lockers.locker_units */
+export interface LockerUnitRow {
+  id: string;
+  name: string;
+  description: string | null;
+  is_active: boolean;
+  address: string | null;
+  state: string | null;
+  zip: string | null;
+  geo_location: string | null;
+}
+
+/** Columns shown in the locker units manage table. */
+export type LockerUnitListRow = Pick<LockerUnitRow, 'id' | 'name' | 'address' | 'is_active'>;

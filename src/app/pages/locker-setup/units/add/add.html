@@ -1,1 +1,149 @@
-<p>add works!</p>
+<main class="flex-1 overflow-y-auto p-6 flex flex-col gap-5">
+  <form novalidate [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-5">
+    <div class="flex items-end justify-between flex-wrap gap-3">
+      <div>
+        <div class="font-mono text-[0.625rem] tracking-widest uppercase text-emerald-500 mb-1">Hardware · Locker Units</div>
+        <h1
+          class="font-sans text-2xl font-semibold text-zinc-950 dark:text-zinc-100 m-0 tracking-tight transition-all duration-200">
+          {{ isEdit() ? 'Edit Locker Unit' : 'Add Locker Unit' }}</h1>
+      </div>
+      <div class="flex gap-2.5">
+        @if (isEdit()) {
+        <a routerLink="/hardware/units/manage"
+          class="pt-2.25 pr-4.5 pb-2.25 pl-4.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded text-zinc-600 dark:text-zinc-400 font-sans text-[0.8125rem] cursor-pointer transition-all duration-200 no-underline">Back
+          to list</a>
+        }
+        <button type="button" (click)="onDiscard()" [disabled]="saving() || loadingUnit()"
+          class="pt-2.25 pr-4.5 pb-2.25 pl-4.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded text-zinc-600 dark:text-zinc-400 font-sans text-[0.8125rem] cursor-pointer transition-all duration-200 disabled:opacity-60">Discard</button>
+
+        <button type="submit" [disabled]="saving() || loadingUnit()"
+          class="pt-2.25 pr-5 pb-2.25 pl-5 bg-emerald-500 border-0 rounded text-zinc-950 font-sans text-[0.8125rem] font-semibold cursor-pointer tracking-wide shadow-md shadow-emerald-500/20 transition-all duration-200 hover:bg-emerald-600 disabled:cursor-wait disabled:opacity-60">{{
+          saving() ? 'Saving…' : isEdit() ? 'Save Changes' : 'Save Locker Unit' }}</button>
+      </div>
+    </div>
+
+    <app-toast [message]="error()" type="error" (closed)="error.set(null)" />
+    <app-toast [message]="success()" type="success" (closed)="success.set(null)" />
+
+    <!-- ================= 1. Unit Details ================= -->
+    <div
+      class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md overflow-hidden transition-all duration-200">
+      <div class="pt-4 pr-6 pb-4 pl-6 border-b border-b-zinc-200 dark:border-b-zinc-800 flex items-center gap-3">
+        <div
+          class="w-6 h-6 rounded-full bg-emerald-500/12 border border-emerald-500/30 flex items-center justify-center shrink-0">
+          <span class="font-mono text-[0.625rem] font-semibold text-emerald-500">1</span>
+        </div>
+        <div>
+          <div class="font-sans text-[0.8125rem] font-semibold text-zinc-950 dark:text-zinc-100 mb-0.5">Unit
+            Details</div>
+          <div class="font-sans text-xs text-zinc-500 mb-5">How this locker unit is named and whether it is in service</div>
+        </div>
+      </div>
+      <div class="p-6">
+        <div class="form-grid grid grid-cols-1 min-[701px]:grid-cols-2 gap-y-4.5 gap-x-6">
+          <div>
+            <label for="name"
+              class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Name
+              *</label>
+            <input id="name" formControlName="name" placeholder="e.g. Main Lobby Unit" [attr.aria-invalid]="invalid('name')"
+              class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
+              [class]="invalid('name') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="text">
+            @if (invalid('name')) {
+            <p class="mt-1 text-xs text-red-500">
+              @if (f.name.hasError('required')) { Name is required. }
+              @else if (f.name.hasError('maxlength')) { Name must be 120 characters or fewer. }
+            </p>
+            }
+          </div>
+          <div><label
+              class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Active
+              *</label>
+            <div class="flex gap-2 flex-wrap" role="radiogroup" aria-label="Active">
+              @for (opt of [{ value: true, label: 'Active' }, { value: false, label: 'Inactive' }]; track opt.label) {
+              <button type="button" role="radio" (click)="setActive(opt.value)"
+                [attr.aria-checked]="f.isActive.value === opt.value"
+                class="pt-1.75 pr-4 pb-1.75 pl-4 rounded border font-sans text-xs cursor-pointer transition-all duration-200"
+                [class]="f.isActive.value === opt.value
+                    ? 'border-emerald-500 bg-emerald-500/10 text-emerald-500 font-medium'
+                    : 'border-zinc-200 dark:border-zinc-800 bg-white/3 text-zinc-600 dark:text-zinc-400 font-normal'">{{
+                opt.label }}</button>
+              }
+            </div>
+          </div>
+          <div class="col-span-full">
+            <label for="description"
+              class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Description</label><textarea
+              id="description" formControlName="description"
+              placeholder="Notes about this unit — placement, access, anything worth knowing…" rows="3"
+              class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border border-zinc-200 dark:border-zinc-800 rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200 resize-y leading-relaxed"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 2. Location ================= -->
+    <div
+      class="bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-md overflow-hidden transition-all duration-200">
+      <div class="pt-4 pr-6 pb-4 pl-6 border-b border-b-zinc-200 dark:border-b-zinc-800 flex items-center gap-3">
+        <div
+          class="w-6 h-6 rounded-full bg-emerald-500/12 border border-emerald-500/30 flex items-center justify-center shrink-0">
+          <span class="font-mono text-[0.625rem] font-semibold text-emerald-500">2</span>
+        </div>
+        <div>
+          <div class="font-sans text-[0.8125rem] font-semibold text-zinc-950 dark:text-zinc-100 mb-0.5">Location</div>
+          <div class="font-sans text-xs text-zinc-500 mb-5">Where this locker unit is installed</div>
+        </div>
+      </div>
+      <div class="p-6">
+        <div class="form-grid grid grid-cols-1 min-[701px]:grid-cols-2 gap-y-4.5 gap-x-6">
+          <div class="col-span-full">
+            <label for="address"
+              class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Address
+              *</label>
+            <input id="address" formControlName="address" placeholder="e.g. 123 Main St, Springfield"
+              [attr.aria-invalid]="invalid('address')"
+              class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
+              [class]="invalid('address') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="text">
+            @if (invalid('address')) {
+            <p class="mt-1 text-xs text-red-500">Address is required.</p>
+            }
+          </div>
+          <div>
+            <label for="state"
+              class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">State
+              *</label>
+            <input id="state" formControlName="state" placeholder="e.g. IL" [attr.aria-invalid]="invalid('state')"
+              class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
+              [class]="invalid('state') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="text">
+            @if (invalid('state')) {
+            <p class="mt-1 text-xs text-red-500">State is required.</p>
+            }
+          </div>
+          <div>
+            <label for="zip"
+              class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Zip
+              *</label>
+            <input id="zip" formControlName="zip" placeholder="e.g. 62701" [attr.aria-invalid]="invalid('zip')"
+              class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
+              [class]="invalid('zip') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="text">
+            @if (invalid('zip')) {
+            <p class="mt-1 text-xs text-red-500">Zip is required.</p>
+            }
+          </div>
+          <div>
+            <label for="geoLocation"
+              class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Geo
+              Location *</label>
+            <input id="geoLocation" formControlName="geoLocation" placeholder="e.g. 39.7817, -89.6501"
+              [attr.aria-invalid]="invalid('geoLocation')"
+              class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
+              [class]="invalid('geoLocation') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="text">
+            @if (invalid('geoLocation')) {
+            <p class="mt-1 text-xs text-red-500">Geo location is required.</p>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</main>
