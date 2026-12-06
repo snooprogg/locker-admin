@@ -10,7 +10,7 @@ import { FunctionsService } from '../../../../services/functions.service';
 
 const SCHEMA    = 'lockers';
 const PAGE_SIZE = 10;
-const COLUMNS   = 'id,name,address,is_active';
+const COLUMNS   = 'id,name,address,city,is_active';
 
 @Component({
   selector: 'app-manage-locker-units',

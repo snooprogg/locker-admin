@@ -90,10 +90,24 @@ export interface LockerUnitRow {
   description: string | null;
   is_active: boolean;
   address: string | null;
+  city: string | null;
   state: string | null;
   zip: string | null;
   geo_location: string | null;
 }
 
+export type LockerCompartmentStatus = 'available' | 'occupied' | 'maintenance';
+
+/** Row shape of lockers.locker_compartments */
+export interface LockerCompartmentRow {
+  id: string;
+  name: string | null;
+  is_active: boolean;
+  status: LockerCompartmentStatus;
+  locker_size_id: string;
+  locker_unit_id: string;
+  bay: number;
+}
+
 /** Columns shown in the locker units manage table. */
-export type LockerUnitListRow = Pick<LockerUnitRow, 'id' | 'name' | 'address' | 'is_active'>;
+export type LockerUnitListRow = Pick<LockerUnitRow, 'id' | 'name' | 'address' | 'city' | 'is_active'>;
