@@ -322,6 +322,7 @@ export class AddLockerUnit implements OnInit {
     const e = err as { error?: { code?: string; message?: string }; message?: string; status?: number };
     if (e?.status === 401 || e?.status === 403) return 'You are not authorized to manage locker units. Please sign in again.';
     if (e?.error?.code === '23503') return 'A compartment that is in use cannot be deleted. Mark it inactive instead.';
+    if (e?.error?.code === '23505' && e.error.message?.includes('locker_compartments')) return 'Another compartment in this unit already uses that bay.';
     if (e?.error?.code === '23505') return 'A locker unit with that name already exists.';
     return e?.error?.message ?? e?.message ?? 'Something went wrong while saving the locker unit.';
   }
