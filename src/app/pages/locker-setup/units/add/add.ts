@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
-import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { AbstractControl, FormArray, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ApiCallsService } from '../../../../services/apicalls.service';
@@ -29,6 +29,22 @@ function compartmentGroup(fb: NonNullableFormBuilder, row?: LockerCompartmentRow
   });
 }
 type CompartmentGroup = ReturnType<typeof compartmentGroup>;
+
+/** Bay numbers used by more than one compartment row. */
+function duplicateBays(compartments: FormArray<CompartmentGroup>): Set<number> {
+  const seen = new Set<number>();
+  const dupes = new Set<number>();
+  for (const { bay } of compartments.getRawValue()) {
+    if (bay === null) continue;
+    seen.has(bay) ? dupes.add(bay) : seen.add(bay);
+  }
+  return dupes;
+}
+
+/** Array validator: every compartment in a unit needs its own bay number. */
+function uniqueBays(compartments: AbstractControl) {
+  return duplicateBays(compartments as FormArray<CompartmentGroup>).size ? { duplicateBay: true } : null;
+}
 
 @Component({
   selector: 'app-add-locker-unit',
@@ -68,7 +84,7 @@ export class AddLockerUnit implements OnInit {
     state:       ['', Validators.required],
     zip:         ['', Validators.required],
     geoLocation: ['', Validators.required],
-    compartments: this.fb.array<CompartmentGroup>([]),
+    compartments: this.fb.array<CompartmentGroup>([], uniqueBays),
   });
 
   get f() {
@@ -101,6 +117,12 @@ export class AddLockerUnit implements OnInit {
   rowInvalid(c: CompartmentGroup, name: keyof CompartmentGroup['controls']) {
     const ctrl = c.controls[name];
     return ctrl.invalid && (ctrl.touched || ctrl.dirty);
+  }
+
+  /** True when another row already uses this row's bay number. */
+  duplicateBay(c: CompartmentGroup) {
+    const bay = c.controls.bay.value;
+    return bay !== null && this.compartments.hasError('duplicateBay') && duplicateBays(this.compartments).has(bay);
   }
 
   addCompartment() {

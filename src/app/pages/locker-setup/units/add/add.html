@@ -180,12 +180,13 @@
           <div>
             <label [attr.for]="'compartment-bay-' + i" class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Bay *</label>
             <input [id]="'compartment-bay-' + i" formControlName="bay" placeholder="1" min="0" step="1"
-              [attr.aria-invalid]="rowInvalid(c, 'bay')" class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
-              [class]="rowInvalid(c, 'bay') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="number">
-            @if (rowInvalid(c, 'bay')) {
+              [attr.aria-invalid]="rowInvalid(c, 'bay') || duplicateBay(c)" class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
+              [class]="rowInvalid(c, 'bay') || duplicateBay(c) ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="number">
+            @if (rowInvalid(c, 'bay') || duplicateBay(c)) {
             <p class="mt-1 text-xs text-red-500">
               @if (c.controls.bay.hasError('required')) { Bay is required. }
               @else if (c.controls.bay.hasError('min')) { Bay cannot be negative. }
+              @else { Bay is already used in this unit. }
             </p>
             }
           </div>
