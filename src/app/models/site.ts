@@ -101,7 +101,7 @@ export type LockerCompartmentStatus = 'available' | 'occupied' | 'maintenance';
 /** Row shape of lockers.locker_compartments */
 export interface LockerCompartmentRow {
   id: string;
-  name: string | null;
+  notes: string | null;
   is_active: boolean;
   status: LockerCompartmentStatus;
   locker_size_id: string;

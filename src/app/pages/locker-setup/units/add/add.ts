@@ -9,7 +9,7 @@ import { Toast } from '../../../../components/toast/toast';
 import { FunctionsService } from '../../../../services/functions.service';
 
 const SCHEMA = 'lockers';
-const COMPARTMENT_COLUMNS = 'id,name,is_active,status,locker_size_id,locker_unit_id,bay';
+const COMPARTMENT_COLUMNS = 'id,notes,is_active,status,locker_size_id,locker_unit_id,bay';
 
 export const COMPARTMENT_STATUSES: Option<LockerCompartmentStatus>[] = [
   { value: 'available', label: 'Available' },
@@ -21,10 +21,10 @@ export const COMPARTMENT_STATUSES: Option<LockerCompartmentStatus>[] = [
 function compartmentGroup(fb: NonNullableFormBuilder, row?: LockerCompartmentRow) {
   return fb.group({
     id:       fb.control<string | null>(row?.id ?? null),
-    name:     [row?.name ?? '', Validators.maxLength(120)],
     sizeId:   [row?.locker_size_id ?? '', Validators.required],
     bay:      fb.control<number | null>(row?.bay ?? null, [Validators.required, Validators.min(0)]),
     status:   fb.control<LockerCompartmentStatus>(row?.status ?? 'available', Validators.required),
+    notes:    [row?.notes ?? ''],
     isActive: [row?.is_active ?? true],
   });
 }
@@ -139,7 +139,7 @@ export class AddLockerUnit implements OnInit {
   private fetchCompartments(unitId: string): Promise<LockerCompartmentRow[]> {
     return firstValueFrom(
       this.api.apiCall(
-        `rest/v1/locker_compartments?locker_unit_id=eq.${unitId}&select=${COMPARTMENT_COLUMNS}&order=bay.asc,name.asc`,
+        `rest/v1/locker_compartments?locker_unit_id=eq.${unitId}&select=${COMPARTMENT_COLUMNS}&order=bay.asc`,
         'GET', null, true, { schema: SCHEMA },
       ),
     );
@@ -255,7 +255,7 @@ export class AddLockerUnit implements OnInit {
     const toRow = (c: CompartmentGroup) => {
       const v = c.getRawValue();
       return {
-        name:           v.name.trim() || null,
+        notes:          v.notes.trim() || null,
         is_active:      v.isActive,
         status:         v.status,
         locker_size_id: v.sizeId,

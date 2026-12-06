@@ -176,14 +176,17 @@
       <div class="p-6 flex flex-col gap-4" formArrayName="compartments">
         @for (c of compartments.controls; track c; let i = $index) {
         <div [formGroupName]="i"
-          class="grid grid-cols-1 min-[701px]:grid-cols-[1.4fr_1.4fr_0.7fr_1.1fr_auto_auto] gap-y-4.5 gap-x-4 items-start p-4 rounded border border-zinc-200 dark:border-zinc-800 bg-white/2">
+          class="grid grid-cols-1 min-[701px]:grid-cols-[0.6fr_1.3fr_1.1fr_1.8fr_auto_auto] gap-y-4.5 gap-x-4 items-start p-4 rounded border border-zinc-200 dark:border-zinc-800 bg-white/2">
           <div>
-            <label [attr.for]="'compartment-name-' + i" class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Name</label>
-            <input [id]="'compartment-name-' + i" formControlName="name" placeholder="e.g. A1"
-              [attr.aria-invalid]="rowInvalid(c, 'name')" class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
-              [class]="rowInvalid(c, 'name') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="text">
-            @if (rowInvalid(c, 'name')) {
-            <p class="mt-1 text-xs text-red-500">Name must be 120 characters or fewer.</p>
+            <label [attr.for]="'compartment-bay-' + i" class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Bay *</label>
+            <input [id]="'compartment-bay-' + i" formControlName="bay" placeholder="1" min="0" step="1"
+              [attr.aria-invalid]="rowInvalid(c, 'bay')" class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
+              [class]="rowInvalid(c, 'bay') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="number">
+            @if (rowInvalid(c, 'bay')) {
+            <p class="mt-1 text-xs text-red-500">
+              @if (c.controls.bay.hasError('required')) { Bay is required. }
+              @else if (c.controls.bay.hasError('min')) { Bay cannot be negative. }
+            </p>
             }
           </div>
           <div>
@@ -201,18 +204,6 @@
             }
           </div>
           <div>
-            <label [attr.for]="'compartment-bay-' + i" class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Bay *</label>
-            <input [id]="'compartment-bay-' + i" formControlName="bay" placeholder="1" min="0" step="1"
-              [attr.aria-invalid]="rowInvalid(c, 'bay')" class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200"
-              [class]="rowInvalid(c, 'bay') ? 'border-red-500' : 'border-zinc-200 dark:border-zinc-800'" type="number">
-            @if (rowInvalid(c, 'bay')) {
-            <p class="mt-1 text-xs text-red-500">
-              @if (c.controls.bay.hasError('required')) { Bay is required. }
-              @else if (c.controls.bay.hasError('min')) { Bay cannot be negative. }
-            </p>
-            }
-          </div>
-          <div>
             <label [attr.for]="'compartment-status-' + i" class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Status *</label>
             <select [id]="'compartment-status-' + i" formControlName="status"
               class="focus:border-emerald-500 dark:focus:border-emerald-500 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-9 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200 cursor-pointer border-zinc-200 dark:border-zinc-800">
@@ -220,6 +211,12 @@
               <option [value]="s.value">{{ s.label }}</option>
               }
             </select>
+          </div>
+          <div>
+            <label [attr.for]="'compartment-notes-' + i" class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Notes</label>
+            <input [id]="'compartment-notes-' + i" formControlName="notes" placeholder="Anything worth knowing…"
+              class="focus:border-emerald-500 dark:focus:border-emerald-500 focus:bg-white/6 w-full box-border bg-white/4 border rounded text-zinc-950 dark:text-zinc-100 font-sans text-[0.8125rem] pt-2.25 pr-3 pb-2.25 pl-3 outline-none caret-emerald-500 transition-all duration-200 border-zinc-200 dark:border-zinc-800"
+               type="text">
           </div>
           <div>
             <label class="font-sans text-[0.6875rem] font-medium text-zinc-600 dark:text-zinc-400 tracking-wide mb-1.25 block">Active</label>
@@ -237,7 +234,7 @@
           </div>
           <div class="min-[701px]:pt-5.5">
             <button type="button" (click)="removeCompartment(i)" [disabled]="saving() || loadingUnit()"
-              [attr.aria-label]="'Delete compartment ' + (c.controls.name.value || i + 1)"
+              [attr.aria-label]="'Delete compartment ' + (i + 1)"
               class="inline-flex size-9 items-center justify-center rounded border border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:text-red-500 hover:border-red-500/40 cursor-pointer transition-all duration-200 disabled:opacity-60">
               <svg lucideTrash2 class="size-3.5" aria-hidden="true"></svg>
             </button>
