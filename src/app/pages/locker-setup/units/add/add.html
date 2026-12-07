@@ -1,26 +1,14 @@
-<main class="flex-1 overflow-y-auto p-6 flex flex-col gap-5">
-  <form novalidate [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col gap-5">
-    <div class="flex items-end justify-between flex-wrap gap-3">
-      <div>
-        <div class="font-mono text-[0.625rem] tracking-widest uppercase text-emerald-500 mb-1">Hardware · Locker Units</div>
-        <h1
-          class="font-sans text-2xl font-semibold text-zinc-950 dark:text-zinc-100 m-0 tracking-tight transition-all duration-200">
-          {{ isEdit() ? 'Edit Locker Unit' : 'Add Locker Unit' }}</h1>
+<form novalidate [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col h-full min-h-0">
+  <main class="flex-1 min-h-0 overflow-y-auto p-6">
+    <div class="flex flex-col gap-5">
+      <div class="flex items-end justify-between flex-wrap gap-3">
+        <div>
+          <div class="font-mono text-[0.625rem] tracking-widest uppercase text-emerald-500 mb-1">Hardware · Locker Units</div>
+          <h1
+            class="font-sans text-2xl font-semibold text-zinc-950 dark:text-zinc-100 m-0 tracking-tight transition-all duration-200">
+            {{ isEdit() ? 'Edit Locker Unit' : 'Add Locker Unit' }}</h1>
+        </div>
       </div>
-      <div class="flex gap-2.5">
-        @if (isEdit()) {
-        <a routerLink="/hardware/units/manage"
-          class="pt-2.25 pr-4.5 pb-2.25 pl-4.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded text-zinc-600 dark:text-zinc-400 font-sans text-[0.8125rem] cursor-pointer transition-all duration-200 no-underline">Back
-          to list</a>
-        }
-        <button type="button" (click)="onDiscard()" [disabled]="saving() || loadingUnit()"
-          class="pt-2.25 pr-4.5 pb-2.25 pl-4.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded text-zinc-600 dark:text-zinc-400 font-sans text-[0.8125rem] cursor-pointer transition-all duration-200 disabled:opacity-60">Discard</button>
-
-        <button type="submit" [disabled]="saving() || loadingUnit()"
-          class="pt-2.25 pr-5 pb-2.25 pl-5 bg-emerald-500 border-0 rounded text-zinc-950 font-sans text-[0.8125rem] font-semibold cursor-pointer tracking-wide shadow-md shadow-emerald-500/20 transition-all duration-200 hover:bg-emerald-600 disabled:cursor-wait disabled:opacity-60">{{
-          saving() ? 'Saving…' : isEdit() ? 'Save Changes' : 'Save Locker Unit' }}</button>
-      </div>
-    </div>
 
     <app-toast [message]="error()" type="error" (closed)="error.set(null)" />
     <app-toast [message]="success()" type="success" (closed)="success.set(null)" />
@@ -246,5 +234,20 @@
         </div>
       </div>
     </div>
-  </form>
-</main>
+    </div>
+  </main>
+
+  <div class="shrink-0 flex justify-end flex-wrap gap-2.5 pt-3 pr-6 pb-3 pl-6 border-t border-t-zinc-200 dark:border-t-zinc-800 bg-white dark:bg-zinc-900 transition-all duration-200">
+    @if (isEdit()) {
+    <a routerLink="/hardware/units/manage"
+      class="pt-2.25 pr-4.5 pb-2.25 pl-4.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded text-zinc-600 dark:text-zinc-400 font-sans text-[0.8125rem] cursor-pointer transition-all duration-200 no-underline">Back
+      to list</a>
+    }
+    <button type="button" (click)="onDiscard()" [disabled]="saving() || loadingUnit()"
+      class="pt-2.25 pr-4.5 pb-2.25 pl-4.5 bg-transparent border border-zinc-200 dark:border-zinc-800 rounded text-zinc-600 dark:text-zinc-400 font-sans text-[0.8125rem] cursor-pointer transition-all duration-200 disabled:opacity-60">Discard</button>
+
+    <button type="submit" [disabled]="saving() || loadingUnit()"
+      class="pt-2.25 pr-5 pb-2.25 pl-5 bg-emerald-500 border-0 rounded text-zinc-950 font-sans text-[0.8125rem] font-semibold cursor-pointer tracking-wide shadow-md shadow-emerald-500/20 transition-all duration-200 hover:bg-emerald-600 disabled:cursor-wait disabled:opacity-60">{{
+      saving() ? 'Saving…' : isEdit() ? 'Save Changes' : 'Save Locker Unit' }}</button>
+  </div>
+</form>

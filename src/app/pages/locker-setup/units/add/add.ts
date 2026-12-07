@@ -35,7 +35,7 @@ type CompartmentGroup = ReturnType<typeof compartmentGroup>;
   imports: [ReactiveFormsModule, RouterLink, Toast, LucidePlus, LucideTrash2],
   templateUrl: './add.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'block' },
+  host: { class: 'block h-full' },
 })
 export class AddLockerUnit implements OnInit {
   private fb    = inject(NonNullableFormBuilder);
