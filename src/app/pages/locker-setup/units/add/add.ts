@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
-import { AbstractControl, FormArray, NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ApiCallsService } from '../../../../services/apicalls.service';
@@ -17,34 +17,18 @@ export const COMPARTMENT_STATUSES: Option<LockerCompartmentStatus>[] = [
   { value: 'maintenance', label: 'Maintenance' },
 ];
 
-/** One editable row of the compartments list; `id` is null until the row is saved. */
-function compartmentGroup(fb: NonNullableFormBuilder, row?: LockerCompartmentRow) {
+/** One editable row of the compartments list; `id` is null until the row is saved. The bay is assigned, never edited. */
+function compartmentGroup(fb: NonNullableFormBuilder, row: Partial<LockerCompartmentRow> & Pick<LockerCompartmentRow, 'bay'>) {
   return fb.group({
-    id:       fb.control<string | null>(row?.id ?? null),
-    sizeId:   [row?.locker_size_id ?? '', Validators.required],
-    bay:      fb.control<number | null>(row?.bay ?? null, [Validators.required, Validators.min(0)]),
-    status:   fb.control<LockerCompartmentStatus>(row?.status ?? 'available', Validators.required),
-    notes:    [row?.notes ?? ''],
-    isActive: [row?.is_active ?? true],
+    id:       fb.control<string | null>(row.id ?? null),
+    sizeId:   [row.locker_size_id ?? '', Validators.required],
+    bay:      [row.bay],
+    status:   fb.control<LockerCompartmentStatus>(row.status ?? 'available', Validators.required),
+    notes:    [row.notes ?? ''],
+    isActive: [row.is_active ?? true],
   });
 }
 type CompartmentGroup = ReturnType<typeof compartmentGroup>;
-
-/** Bay numbers used by more than one compartment row. */
-function duplicateBays(compartments: FormArray<CompartmentGroup>): Set<number> {
-  const seen = new Set<number>();
-  const dupes = new Set<number>();
-  for (const { bay } of compartments.getRawValue()) {
-    if (bay === null) continue;
-    seen.has(bay) ? dupes.add(bay) : seen.add(bay);
-  }
-  return dupes;
-}
-
-/** Array validator: every compartment in a unit needs its own bay number. */
-function uniqueBays(compartments: AbstractControl) {
-  return duplicateBays(compartments as FormArray<CompartmentGroup>).size ? { duplicateBay: true } : null;
-}
 
 @Component({
   selector: 'app-add-locker-unit',
@@ -84,7 +68,7 @@ export class AddLockerUnit implements OnInit {
     state:       ['', Validators.required],
     zip:         ['', Validators.required],
     geoLocation: ['', Validators.required],
-    compartments: this.fb.array<CompartmentGroup>([], uniqueBays),
+    compartments: this.fb.array<CompartmentGroup>([]),
   });
 
   get f() {
@@ -119,19 +103,15 @@ export class AddLockerUnit implements OnInit {
     return ctrl.invalid && (ctrl.touched || ctrl.dirty);
   }
 
-  /** True when another row already uses this row's bay number. */
-  duplicateBay(c: CompartmentGroup) {
-    const bay = c.controls.bay.value;
-    return bay !== null && this.compartments.hasError('duplicateBay') && duplicateBays(this.compartments).has(bay);
-  }
-
+  /** Bays are numbered in order from 1, so a new compartment takes the next number after the last one. */
   addCompartment() {
-    this.compartments.push(compartmentGroup(this.fb));
+    const last = this.compartments.at(this.compartments.length - 1);
+    this.compartments.push(compartmentGroup(this.fb, { bay: (last?.controls.bay.value ?? 0) + 1 }));
   }
 
-  /** Drops the row from the form; a saved compartment is only deleted once the unit is saved. */
-  removeCompartment(index: number) {
-    this.compartments.removeAt(index);
+  /** Only the last compartment can go, which keeps the bay numbers gapless; a saved one is deleted once the unit is saved. */
+  removeLastCompartment() {
+    this.compartments.removeAt(this.compartments.length - 1);
     this.compartments.markAsDirty();
   }
 
